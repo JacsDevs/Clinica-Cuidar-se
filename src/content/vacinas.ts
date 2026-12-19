@@ -16,6 +16,16 @@ const influenza: Vacina = { nome: "Influenza (gripe)", detalhe: "todo ano" };
 const zoster: Vacina = { nome: "Herpes zóster", detalhe: "2 doses", particular: true };
 const pneumo20: Vacina = { nome: "Pneumo 20", detalhe: "dose única", particular: true };
 
+export const vacinadora = {
+  nome: "Thayna Gabrielle Costa da Silva",
+  registro: "Enfermeira · COREN-PA 764.162",
+  sobre: [
+    "Enfermeira com especialização em Medicina de Família e experiência de anos na área de vacinação e imunização.",
+    "Com uma atuação acolhedora, humanizada e atenciosa, dedica-se à promoção da saúde e à prevenção de doenças, oferecendo orientação individualizada e cuidado seguro em todas as fases da vida.",
+    "Integra a equipe da Cuidar-se, compartilhando nosso compromisso.",
+  ],
+};
+
 export const calendario: { fase: string; idade: string; vacinas: Vacina[] }[] = [
   {
     fase: "Bebês",

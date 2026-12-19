@@ -8,9 +8,9 @@ export const draLueine = {
   altFoto: "Dra. Lueine Barradas, sorrindo, de blusa verde",
   atuacao: "Cardiologia e obesidade",
   resumo:
-    "Formada pela UNIVALI, com pós-graduação em Cardiologia. Atua em prevenção cardiovascular, tratamento da obesidade e acompanhamento de doenças do coração.",
+    "Formada pela UNIVALI, em Itajaí, Santa Catarina, com pós-graduação em Cardiologia. Atua em prevenção cardiovascular, tratamento da obesidade e acompanhamento de doenças do coração.",
   sobre: [
-    "Médica formada pela UNIVALI, pós-graduada em Cardiologia, pós-graduada em Imunização e docente do curso de Medicina.",
+    "Médica formada pela UNIVALI, em Itajaí, Santa Catarina, pós-graduada em Cardiologia, pós-graduada em Imunização e docente do curso de Medicina.",
     "Minha prática médica é fundamentada na prevenção, na medicina baseada em evidências e no cuidado individualizado. Acredito em uma consulta com tempo para ouvir, investigar, esclarecer dúvidas e construir um plano de cuidado que respeite as necessidades de cada paciente.",
   ],
   prevenir: [

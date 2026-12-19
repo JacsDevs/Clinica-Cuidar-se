@@ -6,7 +6,7 @@ import Calendario from "@/components/vacinas/Calendario";
 import ComoSeVacinar from "@/components/vacinas/ComoSeVacinar";
 import PlanosDeVacinacao from "@/components/vacinas/PlanosDeVacinacao";
 import { clinica } from "@/content/clinica";
-import { pedidoVacinas, planosDeVacinacao } from "@/content/vacinas";
+import { pedidoVacinas, planosDeVacinacao, vacinadora } from "@/content/vacinas";
 import { metadadosDaPagina, servicoJsonLd, trilhaJsonLd } from "@/lib/seo";
 import fachada from "../../../../public/images/fotos/fachada.jpg";
 import salaCamara from "../../../../public/images/fotos/sala-vacinacao-camara.jpg";
@@ -81,6 +81,27 @@ export default function Vacinas() {
             sizes="(max-width: 895px) 100vw, 552px"
             className="aspect-[4/3] w-full rounded-[28px] object-cover"
           />
+        </div>
+      </section>
+
+      {/* No modelo há uma foto da vacinadora à esquerda; entra aqui quando a clínica enviar. */}
+      <section id="vacinadora" className="bg-salvia">
+        <div className="conteudo grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-start gap-x-14 gap-y-7 py-[88px]">
+          <h2 className="titulo-secao">Quem é nossa vacinadora</h2>
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-2 border-t-2 border-cafe pt-[22px]">
+              <h3 className="font-titulo text-[30px] leading-[1.2] font-semibold text-balance text-cafe">
+                {vacinadora.nome}
+              </h3>
+              <p className="font-bold">{vacinadora.registro}</p>
+              {vacinadora.sobre.map((texto) => (
+                <p key={texto}>{texto}</p>
+              ))}
+            </div>
+            <div>
+              <BotaoWhatsapp pedido={pedidoVacinas}>Falar com a equipe</BotaoWhatsapp>
+            </div>
+          </div>
         </div>
       </section>
 

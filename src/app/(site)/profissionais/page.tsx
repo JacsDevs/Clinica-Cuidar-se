@@ -34,7 +34,7 @@ export default function Profissionais() {
 
       <section id="lueine" className="conteudo flex flex-col gap-6 pt-10 pb-[72px]">
         <div className="flex flex-wrap overflow-hidden rounded-[28px] bg-cafe text-white">
-          <div className="relative min-h-[430px] min-w-0 flex-[1_1_320px] bg-[#a9abbe] min-[761px]:min-h-[600px]">
+          <div className="relative min-h-[430px] min-w-0 flex-[1_1_320px] bg-[#c5bbae] min-[761px]:min-h-[600px]">
             <Image
               src={draLueine.foto}
               alt={draLueine.altFoto}

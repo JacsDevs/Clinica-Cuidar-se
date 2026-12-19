@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Botao, { BotaoWhatsapp } from "@/components/Botao";
-import Ilustracao from "@/components/Ilustracao";
 import JsonLd from "@/components/JsonLd";
 import Passos from "@/components/Passos";
 import { IconeSeta } from "@/components/icones";
 import { incluidos, passosPlano, pedidoCuidarse180, perguntas } from "@/content/planos";
 import { metadadosDaPagina, perguntasJsonLd, servicoJsonLd, trilhaJsonLd } from "@/lib/seo";
+import prato from "../../../../public/images/fotos/plano-180-prato.jpg";
 
 const descricao =
   "Cuidar-se 180: plano de seis meses para perda de peso em Bragança, Pará, com consultas médicas, nutrição, bioimpedância mensal e acompanhamento pelo WhatsApp.";
@@ -44,7 +44,14 @@ export default function Planos() {
               <BotaoWhatsapp pedido={pedidoCuidarse180}>Falar com a equipe</BotaoWhatsapp>
             </div>
           </div>
-          <Ilustracao nome="plano-180" preload className="aspect-[5/4] w-full rounded-[28px] object-cover" />
+          <Image
+            src={prato}
+            alt="Prato com salada, legumes, arroz integral e frango, ao lado de um diário de hábitos"
+            sizes="(max-width: 943px) 100vw, 548px"
+            preload
+            fetchPriority="high"
+            className="aspect-[5/4] w-full rounded-[28px] object-cover"
+          />
         </div>
       </section>
 
