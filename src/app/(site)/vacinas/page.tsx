@@ -84,6 +84,8 @@ export default function Vacinas() {
         </div>
       </section>
 
+      <Calendario />
+
       <section id="vacinadora" className="bg-salvia">
         <div className="conteudo grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-14 py-[88px]">
           {/* Espaço reservado: trocar por <Image> quando a clínica enviar a foto. */}
@@ -106,7 +108,6 @@ export default function Vacinas() {
         </div>
       </section>
 
-      <Calendario />
       <PlanosDeVacinacao />
       <ComoSeVacinar />
 
