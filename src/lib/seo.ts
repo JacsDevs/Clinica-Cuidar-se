@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { clinica } from "@/content/clinica";
+import { draLueine } from "@/content/profissionais";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://clinicacuidarse.com.br"
@@ -91,4 +92,77 @@ export const siteJsonLd = {
   url: SITE_URL,
   inLanguage: "pt-BR",
   publisher: { "@id": CLINICA_ID },
+};
+
+/** Caminho da página no site (Início > Página), que o Google pode mostrar no lugar da URL. */
+export function trilhaJsonLd(nome: string, caminho: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: nome, item: `${SITE_URL}${caminho}` },
+    ],
+  };
+}
+
+export function servicoJsonLd({
+  nome,
+  descricao,
+  caminho,
+  ofertas,
+}: {
+  nome: string;
+  descricao: string;
+  caminho: string;
+  /** Opções do serviço. `valor` em reais, só quando está publicado na página. */
+  ofertas?: { nome: string; valor?: number }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: nome,
+    description: descricao,
+    url: `${SITE_URL}${caminho}`,
+    provider: { "@id": CLINICA_ID },
+    areaServed: clinicaJsonLd.areaServed,
+    hasOfferCatalog: ofertas && {
+      "@type": "OfferCatalog",
+      name: nome,
+      itemListElement: ofertas.map((oferta) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: oferta.nome },
+        ...(oferta.valor && { price: oferta.valor, priceCurrency: "BRL" }),
+      })),
+    },
+  };
+}
+
+export function perguntasJsonLd(perguntas: { pergunta: string; resposta: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: perguntas.map(({ pergunta, resposta }) => ({
+      "@type": "Question",
+      name: pergunta,
+      acceptedAnswer: { "@type": "Answer", text: resposta },
+    })),
+  };
+}
+
+export const medicaJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${SITE_URL}/profissionais`,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${SITE_URL}/profissionais#lueine`,
+    name: "Lueine Castro Barradas",
+    alternateName: draLueine.nome,
+    honorificPrefix: "Dra.",
+    jobTitle: "Médica",
+    image: `${SITE_URL}/images/fotos/dra-lueine-barradas.jpg`,
+    identifier: clinica.responsavelTecnica.registro,
+    worksFor: { "@id": CLINICA_ID },
+  },
 };

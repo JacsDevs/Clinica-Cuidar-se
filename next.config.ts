@@ -32,6 +32,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // 1500 atende as fotos de largura total no celular sem baixar a de 1920.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1500, 1920, 2048],
+  },
   turbopack: { root: __dirname },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

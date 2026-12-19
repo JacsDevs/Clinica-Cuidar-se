@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import FotoDeFundo from "./FotoDeFundo";
 
 export interface Slide {
   foto: StaticImageData;
@@ -16,6 +17,8 @@ interface CarrosselProps {
   slides: Slide[];
   /** Tempo de cada foto, em milissegundos. */
   intervalo: number;
+  /** O carrossel abre a página: a primeira foto é carregada com prioridade. */
+  noTopo?: boolean;
   acoes?: React.ReactNode;
   className?: string;
   /** Posição vertical do texto sobre a foto. */
@@ -23,7 +26,7 @@ interface CarrosselProps {
 }
 
 /** Fotos em largura total que passam sozinhas, com botões de escolha e de pausa. */
-export default function Carrossel({ rotulo, slides, intervalo, acoes, className = "", classeConteudo }: CarrosselProps) {
+export default function Carrossel({ rotulo, slides, intervalo, noTopo = false, acoes, className = "", classeConteudo }: CarrosselProps) {
   const [atual, setAtual] = useState(0);
   const [pausado, setPausado] = useState(false);
 
@@ -45,32 +48,17 @@ export default function Carrossel({ rotulo, slides, intervalo, acoes, className 
             i === atual ? "visible opacity-100" : "invisible opacity-0"
           }`}
         >
-          <div className="absolute inset-x-0 top-0 h-full max-sm:h-4/5 max-sm:[mask-image:linear-gradient(to_bottom,#000_60%,transparent)]">
-            <Image
-              src={slide.foto}
-              alt={slide.alt}
-              fill
-              preload={i === 0}
-              // A foto 4:3 cobre até 640px de altura: precisa de ao menos ~853px de largura.
-              sizes="(max-width: 853px) 853px, 100vw"
-              className="object-cover"
-              style={{ objectPosition: slide.posicao }}
-            />
-          </div>
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(46_26_11/.9)_0%,rgb(46_26_11/.8)_20%,rgb(46_26_11/.5)_48%,rgb(46_26_11/0)_82%),linear-gradient(to_right,rgb(46_26_11/.42)_0%,rgb(46_26_11/0)_66%)]"
-          />
+          <FotoDeFundo {...slide} preload={noTopo && i === 0} />
           <div className={`pointer-events-none absolute inset-x-0 ${classeConteudo}`}>
             <div className="conteudo">{slide.conteudo}</div>
           </div>
         </div>
       ))}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-8">
+      <div className={`pointer-events-none absolute inset-x-0 ${acoes ? "bottom-8" : "bottom-9"}`}>
         <div className="conteudo flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           {acoes && <div className="pointer-events-auto flex flex-wrap gap-3">{acoes}</div>}
-          <div className="pointer-events-auto flex items-center">
+          <div className={`pointer-events-auto flex items-center ${acoes ? "" : "-ml-3"}`}>
             {slides.map((slide, i) => (
               <button
                 key={slide.alt}
