@@ -29,12 +29,12 @@ const AVENIDA = "506,286 520,330 548,430 575,530 600,630 628,716";
 export default function MapaRuas() {
   return (
     <div className="relative h-[390px] overflow-hidden rounded-[28px] bg-[#dfe3d5] leading-[1.2]">
-      {/* O desenho é posicionado pelo alfinete (47% × 52,8%) e sempre cobre a moldura. */}
+      {/* O desenho é posicionado pelo alfinete (46,4% × 57,6%) e sempre cobre a moldura. */}
       <a
         href={clinica.mapaUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute top-[57%] left-1/2 block w-[max(579px,108%)] -translate-x-[47%] -translate-y-[52.8%]"
+        className="absolute top-[60%] left-[45%] block w-[max(579px,108%)] -translate-x-[46.4%] -translate-y-[57.6%]"
       >
         <svg viewBox="290 290 580 422" aria-hidden className="block h-auto w-full">
           <path d="M725 358L787 352L797 438L734 446Z" fill="#B9C3AB" />
@@ -46,7 +46,7 @@ export default function MapaRuas() {
             <polyline points={AVENIDA} stroke="#E3CBAA" strokeWidth="21" />
           </g>
           <g fontSize="13" fontWeight="600" fill="#4E2C13">
-            <text transform="translate(577 538) rotate(75)" dy="5" fontSize="15" fontWeight="700">Nazeazeno Ferreira</text>
+            <text transform="translate(513 306) rotate(74)" dy="5" fontSize="15" fontWeight="700">Nazeazeno Ferreira</text>
             <text transform="translate(602 557) rotate(-14)" dy="4">Tv. João Paulo Ribeiro</text>
             <text transform="translate(600 462) rotate(-12)" dy="4">Travessa C</text>
             <text transform="translate(420 406) rotate(-15)" dy="4">Travessa D</text>
@@ -54,10 +54,14 @@ export default function MapaRuas() {
             <path d="M558 637v10M553 642h10" stroke="#FFF" strokeWidth="2.6" strokeLinecap="round" />
             <text x="541" y="640" textAnchor="end" fontSize="14" fontWeight="700">Hospital Santo</text>
             <text x="541" y="657" textAnchor="end" fontSize="14" fontWeight="700">Antônio Zaccaria</text>
+            <rect x="590" y="493" width="22" height="22" rx="6" />
+            <path d="M601 498.5v11M595.5 504h11" stroke="#FFF" strokeWidth="2.8" strokeLinecap="round" />
+            <text x="619" y="501" fontSize="16" fontWeight="700">CAPS</text>
+            <text x="619" y="518" fontSize="16" fontWeight="700">Infantil</text>
           </g>
         </svg>
-        <span className="absolute top-[52.8%] left-[47%] flex -translate-x-1/2 -translate-y-full flex-col items-center gap-[5px]">
-          <span className="rounded-full bg-cafe px-4 py-[7px] text-[17px] font-bold whitespace-nowrap text-white">
+        <span className="absolute top-[57.6%] left-[46.4%] -translate-x-1/2 -translate-y-full">
+          <span className="absolute top-1 right-[calc(100%+4px)] rounded-full bg-cafe px-4 py-[7px] text-[17px] font-bold whitespace-nowrap text-white">
             Cuidar-se<span className="sr-only">: abrir a localização no Google Maps</span>
           </span>
           <svg width="42" height="53" viewBox="0 0 38 48" aria-hidden>
