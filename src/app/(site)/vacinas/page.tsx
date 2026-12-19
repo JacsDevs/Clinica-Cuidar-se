@@ -84,11 +84,12 @@ export default function Vacinas() {
         </div>
       </section>
 
-      {/* No modelo há uma foto da vacinadora à esquerda; entra aqui quando a clínica enviar. */}
       <section id="vacinadora" className="bg-salvia">
-        <div className="conteudo grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-start gap-x-14 gap-y-7 py-[88px]">
-          <h2 className="titulo-secao">Quem é nossa vacinadora</h2>
+        <div className="conteudo grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-14 py-[88px]">
+          {/* Espaço reservado: trocar por <Image> quando a clínica enviar a foto. */}
+          <div aria-hidden className="aspect-[4/5] w-full max-w-[480px] rounded-[28px] bg-[#d8cbb9]" />
           <div className="flex flex-col gap-5">
+            <h2 className="titulo-secao">Quem é nossa vacinadora</h2>
             <div className="flex flex-col gap-2 border-t-2 border-cafe pt-[22px]">
               <h3 className="font-titulo text-[30px] leading-[1.2] font-semibold text-balance text-cafe">
                 {vacinadora.nome}
