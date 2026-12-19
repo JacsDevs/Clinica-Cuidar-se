@@ -17,3 +17,35 @@ export function IconeLocal({ className }: Props) {
     </svg>
   );
 }
+
+export function IconeCerto({ className = "" }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={`shrink-0 ${className}`}>
+      <path d="M4.5 12.5l5 5 10-11" />
+    </svg>
+  );
+}
+
+export function IconeSeta({ className = "" }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden className={`shrink-0 ${className}`}>
+      <path d="M5 9l7 7 7-7" />
+    </svg>
+  );
+}
+
+export function IconeCoracao({ className = "" }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={`shrink-0 ${className}`}>
+      <path d="M12 21C5 16 2 12 2 8a5.3 5.3 0 0 1 10-2.4A5.3 5.3 0 0 1 22 8c0 4-3 8-10 13z" />
+    </svg>
+  );
+}
+
+export function IconeEstrela({ className = "" }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden className={`shrink-0 ${className}`}>
+      <path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z" />
+    </svg>
+  );
+}

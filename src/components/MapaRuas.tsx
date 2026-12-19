@@ -70,7 +70,7 @@ export default function MapaRuas() {
         href="https://www.openstreetmap.org/copyright"
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute bottom-0 left-0 rounded-tr-[10px] bg-white/85 py-1 pr-3 pl-[18px] text-[12px]"
+        className="absolute bottom-0 left-0 rounded-tr-[10px] bg-white/85 py-[5px] pr-3 pl-[18px] text-[12px]"
       >
         © OpenStreetMap
       </a>

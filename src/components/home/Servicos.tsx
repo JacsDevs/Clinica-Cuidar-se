@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import Ilustracao from "@/components/Ilustracao";
 import { servicos } from "@/content/home";
 
 export default function Servicos() {
@@ -13,12 +13,8 @@ export default function Servicos() {
               href={href}
               className="flex h-full items-center overflow-hidden rounded-[20px] bg-areia transition-transform hover:-translate-y-1 motion-reduce:transition-none min-[1000px]:flex-col min-[1000px]:items-stretch min-[1000px]:rounded-3xl"
             >
-              <Image
-                src={`/images/ilustracoes/${ilustracao}.svg`}
-                alt=""
-                width={400}
-                height={300}
-                unoptimized
+              <Ilustracao
+                nome={ilustracao}
                 className="h-[104px] w-[120px] shrink-0 object-cover min-[1000px]:aspect-square min-[1000px]:h-auto min-[1000px]:w-full"
               />
               <span className="flex flex-col gap-1 px-[18px] py-2.5 min-[1000px]:pt-5 min-[1000px]:pb-[22px]">

@@ -2,7 +2,7 @@ import JsonLd from "@/components/JsonLd";
 import Destaques from "@/components/home/Destaques";
 import Localizacao from "@/components/home/Localizacao";
 import Servicos from "@/components/home/Servicos";
-import { clinicaJsonLd, metadadosDaPagina, siteJsonLd } from "@/lib/seo";
+import { metadadosDaPagina, siteJsonLd } from "@/lib/seo";
 
 export const metadata = metadadosDaPagina({
   titulo: "Cuidar-se | Clínica Médica e Vacinação em Bragança, PA",
@@ -14,7 +14,6 @@ export const metadata = metadadosDaPagina({
 export default function Home() {
   return (
     <>
-      <JsonLd dados={clinicaJsonLd} />
       <JsonLd dados={siteJsonLd} />
       <Destaques />
       <Servicos />

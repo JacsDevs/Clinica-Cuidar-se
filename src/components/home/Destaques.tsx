@@ -8,6 +8,7 @@ export default function Destaques() {
     <Carrossel
       rotulo="A clínica"
       intervalo={6000}
+      noTopo
       className="h-[640px]"
       classeConteudo="bottom-[244px] sm:bottom-[176px]"
       slides={destaques.map(({ foto, alt, posicao, frase, tamanho }, i) => {
