@@ -49,7 +49,7 @@ export interface Modalidade {
 
 export const modalidades: Modalidade[] = [
   {
-    nome: "Check-up Cardiovascular Essencial",
+    nome: "Check-up Cardíaco Essencial",
     indicacao:
       "adultos que querem avaliar o coração, principalmente com histórico familiar de infarto, AVC, hipertensão, diabetes ou colesterol alto.",
     inclui: [
@@ -70,7 +70,7 @@ export const modalidades: Modalidade[] = [
     destaque: false,
   },
   {
-    nome: "Check-up Cardiometabólico",
+    nome: "Check-up para Controle do Peso",
     indicacao:
       "sobrepeso, obesidade, gordura abdominal, glicose ou colesterol alterados. Também é a avaliação inicial para tratar a obesidade com acompanhamento médico.",
     inclui: [
