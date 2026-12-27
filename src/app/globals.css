@@ -16,6 +16,8 @@
   --color-whatsapp: #3ccb73;
   --color-whatsapp-tinta: #0f2a1c;
   --color-foco: #f2c14e;
+  --color-erro: #9b1c1c;
+  --color-contorno: #a58c74;
 
   /* Menu completo a partir de 1121px; abaixo disso, botão de menu. */
   --breakpoint-menu: 70.0625rem;

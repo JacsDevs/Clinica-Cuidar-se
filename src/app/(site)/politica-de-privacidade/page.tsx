@@ -25,8 +25,18 @@ export default function PoliticaDePrivacidade() {
             conteudo: (
               <>
                 <p>
-                  Este site não tem cadastro nem formulário. Recebemos seus dados quando você fala com a clínica por
-                  WhatsApp, e-mail, Instagram ou pessoalmente: nome, telefone e o que você nos contar.
+                  Recebemos seus dados quando você fala com a clínica por WhatsApp, e-mail, Instagram ou pessoalmente:
+                  nome, telefone e o que você nos contar.
+                </p>
+                <p>
+                  Antes de uma consulta ou vacina, podemos enviar o link de uma ficha para você preencher. Ela pede
+                  nome, data de nascimento, CPF, sexo, contato, endereço e informações de saúde. Se a resposta for sobre
+                  outra pessoa, pede também o nome e o parentesco de quem preenche. No caso de crianças e adolescentes,
+                  quem preenche é o responsável.
+                </p>
+                <p>
+                  O site não guarda as respostas da ficha. Elas viram uma mensagem no seu WhatsApp e só chegam à
+                  clínica se você tocar em enviar.
                 </p>
                 <p>
                   No atendimento, registramos também dados de saúde, como histórico, exames e vacinas. Eles são dados
@@ -39,8 +49,8 @@ export default function PoliticaDePrivacidade() {
             titulo: "Para que usamos",
             conteudo: (
               <p>
-                Para responder você, agendar consultas, exames e vacinas, prestar o atendimento de saúde e cumprir
-                obrigações legais.
+                Para responder você, fazer o seu cadastro, agendar consultas, exames e vacinas, preparar e prestar o
+                atendimento de saúde e cumprir obrigações legais.
               </p>
             ),
           },
