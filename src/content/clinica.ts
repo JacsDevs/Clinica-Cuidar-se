@@ -36,8 +36,12 @@ export const clinica = {
   ],
 } as const;
 
-/** Link do WhatsApp da clínica com a mensagem já escrita. */
-export function whatsappUrl(pedido = "gostaria de agendar uma consulta.") {
-  const texto = `Olá! Vim pelo site e ${pedido}`;
+/** Link do WhatsApp da clínica com o texto exato da mensagem. */
+export function linkWhatsapp(texto: string) {
   return `https://wa.me/${clinica.whatsapp.numero}?text=${encodeURIComponent(texto)}`;
+}
+
+/** Link do WhatsApp da clínica com um pedido: "Olá! Vim pelo site e ...". */
+export function whatsappUrl(pedido = "gostaria de agendar uma consulta.") {
+  return linkWhatsapp(`Olá! Vim pelo site e ${pedido}`);
 }

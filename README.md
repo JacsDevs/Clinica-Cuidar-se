@@ -20,6 +20,9 @@ Requer Node.js 24. As variáveis de ambiente são opcionais (veja `.env.example`
 - **Cores e fontes:** `src/app/globals.css`.
 - **Título, descrição e dados estruturados:** `src/lib/seo.ts` e o `metadata` de cada página.
 - **Página nova:** use `metadadosDaPagina()` e inclua o caminho em `src/app/sitemap.ts`.
+- **Pré-atendimento** (`/ficha-consulta` e `/ficha-vacina`): perguntas em
+  `src/content/pre-atendimento/`. São páginas enviadas por link, sem senha: não entram no menu, no
+  sitemap nem no Google (`noindex`).
 
 ## Branches
 
